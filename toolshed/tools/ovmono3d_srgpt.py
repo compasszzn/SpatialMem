@@ -38,7 +38,7 @@ from toolshed.tool_result import ToolResult
 
 logger = logging.getLogger(__name__)
 
-_REPO_DIR = Path(__file__).resolve().parents[2] / "repo" / "ovmono3d"  # SpaceTools-Toolshed/repo/ovmono3d
+_REPO_DIR = Path(__file__).resolve().parents[2] / "third_party" / "ovmono3d"  # SpaceTools-Toolshed/repo/ovmono3d
 _DEFAULT_CONFIG = str(_REPO_DIR / "configs" / "OVMono3D_dinov2_SFP.yaml")
 _DEFAULT_WEIGHTS = str(_REPO_DIR / "checkpoints" / "ovmono3d_lift.pth")
 

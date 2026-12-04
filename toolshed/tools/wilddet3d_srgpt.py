@@ -40,7 +40,7 @@ from toolshed.tool_result import ToolResult
 logger = logging.getLogger(__name__)
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-_WILDET_REPO = _REPO_ROOT / "repo" / "WildDet3D"
+_WILDET_REPO = _REPO_ROOT / "third_party" / "WildDet3D"
 
 
 def _parse_json_like(s: str) -> Any:
