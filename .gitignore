@@ -1,0 +1,28 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+
+# --- Secrets ---
+.env
+api.key
+
+# --- Large local assets (copied in for running, not version-controlled) ---
+data/
+third_party/
+result_train/
+result_*/
+results/
+outputs/
+checkpoints/
+toolshed/tooltest/
+
+# --- Editor / tooling ---
+.vscode/
+.idea/
+.codely-cli/
+.DS_Store

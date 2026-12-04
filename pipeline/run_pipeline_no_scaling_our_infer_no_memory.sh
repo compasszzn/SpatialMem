@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+#
+# Inference-only pipeline: loads pre-built train memory (--freeze-memory),
+# injects best confirmed trajectory (min 10 runs), no induction or bank updates.
+# Artifacts under ./result_infer/.
+# Auto-resume: on crash, recomputes --question-offset from completed item_*/meta.json and retries.
+
+set -uo pipefail  # intentionally no -e: pipeline crashes are caught and retried
+
+cd "$(dirname "$0")"
+export CUDA_VISIBLE_DEVICES="3,4"
+
+TRAIN_MEMORY_ROOT="../result_train"
+RUN_PREFIX="gpt-5.4-nano_pipeline_no_scaling"
+EVAL_PRIMARY="a1"
+DATA_BASE="../data/v3_test"
+
+RETRY_SLEEP=15   # seconds to wait between crash and retry
+MAX_NO_PROGRESS=100  # abort a dataset after this many consecutive crashes with no new items
+
+DATASETS=(
+  # INDOOR_OS
+  # INDOOR_OO
+  # INDOOR_OC
+  OUTDOOR_OS
+  OUTDOOR_OO
+  OUTDOOR_OC
+  
+)
+
+# Count how many questions at the START of the annotation list are already done.
+compute_offset() {
+  local result_dir="$1"
+  local data_root="$2"
+  python3 - "$result_dir" "$data_root" <<'PYEOF'
+import json, sys
+from pathlib import Path
+
+result_dir = Path(sys.argv[1])
+data_root  = Path(sys.argv[2])
+
+ann = data_root / "baseline_annotations.json"
+if not ann.is_file():
+    ann = data_root / "annotations.json"
+
+try:
+    questions = json.loads(ann.read_text(encoding="utf-8"))["questions"]
+except Exception:
+    print(0)
+    sys.exit()
+
+offset = 0
+for q in questions:
+    qidx = q.get("question_index")
+    if qidx is None:
+        break
+    meta = result_dir / f"item_{int(qidx)}" / "meta.json"
+    try:
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        if data.get("response"):
+            offset += 1
+            continue
+    except Exception:
+        pass
+    break
+
+print(offset)
+PYEOF
+}
+
+# Return total number of questions in a dataset's annotation file.
+total_questions() {
+  local data_root="$1"
+  python3 - "$data_root" <<'PYEOF'
+import json, sys
+from pathlib import Path
+data_root = Path(sys.argv[1])
+ann = data_root / "baseline_annotations.json"
+if not ann.is_file():
+    ann = data_root / "annotations.json"
+try:
+    print(len(json.loads(ann.read_text(encoding="utf-8"))["questions"]))
+except Exception:
+    print(0)
+PYEOF
+}
+
+for DATASET_NAME in "${DATASETS[@]}"; do
+  MEMORY_PATH="${TRAIN_MEMORY_ROOT}/${RUN_PREFIX}_${DATASET_NAME}_memories_reasoningbank/hierarchy.json"
+  if [ ! -f "${MEMORY_PATH}" ]; then
+    echo "[skip] no train memory found for ${DATASET_NAME}: ${MEMORY_PATH}"
+    continue
+  fi
+
+  echo "========== ${DATASET_NAME} =========="
+  RESULT_DIR="./result_infer_no_memory/${RUN_PREFIX}_${DATASET_NAME}_results"
+  DATA_ROOT="${DATA_BASE}/${DATASET_NAME}"
+
+  TOTAL=$(total_questions "${DATA_ROOT}")
+  PREV_OFFSET=-1
+  NO_PROGRESS_COUNT=0
+
+  while true; do
+    OFFSET=$(compute_offset "${RESULT_DIR}" "${DATA_ROOT}")
+
+    # All questions done — move on to next dataset.
+    if [ "${OFFSET}" -ge "${TOTAL}" ]; then
+      echo "[done] ${DATASET_NAME}: all ${TOTAL} questions completed."
+      break
+    fi
+
+    # Detect stuck state: crashed again without completing any new item.
+    if [ "${OFFSET}" -eq "${PREV_OFFSET}" ]; then
+      NO_PROGRESS_COUNT=$((NO_PROGRESS_COUNT + 1))
+      echo "[warn] ${DATASET_NAME}: no progress (${NO_PROGRESS_COUNT}/${MAX_NO_PROGRESS}), sleeping ${RETRY_SLEEP}s..."
+      if [ "${NO_PROGRESS_COUNT}" -ge "${MAX_NO_PROGRESS}" ]; then
+        echo "[abort] ${DATASET_NAME}: crashed ${MAX_NO_PROGRESS} times with no progress. Skipping dataset."
+        break
+      fi
+    else
+      NO_PROGRESS_COUNT=0
+    fi
+    PREV_OFFSET="${OFFSET}"
+
+    echo "[resume] ${DATASET_NAME}: question-offset=${OFFSET}/${TOTAL}"
+
+    if python pipeline_memory.py \
+        --data-root "${DATA_ROOT}" \
+        --output_dir "${RESULT_DIR}" \
+        --hierarchy-memory-path "${MEMORY_PATH}" \
+        --freeze-memory \
+        --config "../configs/vision_our.json" \
+        --question-offset "${OFFSET}" \
+        --num -1 \
+        --eval-primary "${EVAL_PRIMARY}" \
+        --agent-model "gpt-5.4-nano-2026-03-17" \
+        --criteria "gt" \
+        --memory_mode "reasoningbank" \
+        --api-key "${OPENAI_API_KEY:?set OPENAI_API_KEY}" \
+        --base-url "https://35.aigcbest.top/v1"; then
+      echo "[done] ${DATASET_NAME}: pipeline exited cleanly."
+      break
+    else
+      echo "[crash] ${DATASET_NAME}: pipeline crashed (exit $?), retrying in ${RETRY_SLEEP}s..."
+      sleep "${RETRY_SLEEP}"
+    fi
+  done
+done
+
+echo "All datasets finished."

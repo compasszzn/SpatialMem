@@ -1,0 +1,98 @@
+{
+  "unidepth": {
+    "num_actors": 1,
+    "resources": {
+      "num_gpus": 0.1
+    },
+    "conda_env": "tool_unidepth",
+    "timeout": 600,
+    "args": {
+      "model_path": "/hpc2hdd/home/mpeng885/zzn_data/vlm/toolshed/unidepth",
+      "pointcloud_save_dir": "outputs/agentic/pointclouds",
+      "no_output_image": false,
+      "no_output_vars": false
+    }
+  },
+  "sam2": {
+    "num_actors": 1,
+    "resources": {
+      "num_gpus": 0.1
+    },
+    "conda_env": "tool_sam2",
+    "timeout": 600,
+    "args": {
+      "model_id":"facebook/sam2.1-hiera-small",
+      "no_output_image": false,
+      "no_output_vars": false
+    }
+  },
+  "sam3": {
+    "num_actors": 1,
+    "resources": {
+      "num_gpus": 0.1
+    },
+    "conda_env": "tool_sam3",
+    "timeout": 600,
+    "args": {
+      "checkpoint_path": "/hpc2hdd/home/mpeng885/zzn_data/vlm/toolshed/sam3/sam3.pt",
+      "no_output_image": false,
+      "no_output_vars": false
+    }
+  },
+  "depth_pro": {
+    "num_actors": 1,
+    "resources": {
+      "num_gpus": 0.1
+    },
+    "conda_env": "tool_depth",
+    "timeout": 600,
+    "args": {
+      "checkpoint_path": "/hpc2hdd/home/mpeng885/zzn_data/vlm/toolshed/depth_pro/depth_pro.pt",
+      "no_output_image": false,
+      "no_output_vars": false
+    }
+  },
+    "qwenvl": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.4
+      },
+      "conda_env": "tool_qwenvl",
+      "timeout": 600,
+      "args": {
+        "model_name": "/hpc2hdd/home/mpeng885/zzn_data/model/Qwen3-VL-8B-Instruct",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "grounding_dino": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_grounding_dino",
+      "timeout": 600,
+      "args": {
+        "model_config_path": "/hpc2hdd/home/mpeng885/zzn/project/SpatialMem/third_party/GroundingDINO/groundingdino/config/GroundingDINO_SwinT_OGC.py",
+        "model_checkpoint_path": "/hpc2hdd/home/mpeng885/zzn/project/SpatialMem/third_party/GroundingDINO/weights/groundingdino_swint_ogc.pth",
+        "text_encoder_type": "/hpc2hdd/home/mpeng885/zzn_data/model/bert-base-uncased",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "code_executor": {
+      "num_actors": 1,
+      "resources": {
+        "num_cpus": 1.0,
+        "num_gpus": 0
+      },
+      "conda_env": "toolshed",
+      "timeout": 600,
+      "args": {
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    }
+  }
+  
+  

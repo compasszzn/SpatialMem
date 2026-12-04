@@ -1,0 +1,43 @@
+{
+    "sam2": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_sam2",
+      "timeout": 600,
+      "args": {
+        "model_id":"facebook/sam2.1-hiera-small",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "sam3": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_sam3",
+      "timeout": 600,
+      "args": {
+        "checkpoint_path": "/hpc2hdd/home/mpeng885/zzn_data/vlm/toolshed/sam3/sam3.pt",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "code_executor": {
+      "num_actors": 1,
+      "resources": {
+        "num_cpus": 1.0,
+        "num_gpus": 0
+      },
+      "conda_env": "toolshed",
+      "timeout": 600,
+      "args": {
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    }
+  }
+  
+  

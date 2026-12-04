@@ -1,0 +1,22 @@
+# Requirements for SAM3 Segmentation tool environment
+# Install in a dedicated conda environment with matching Python and Ray versions
+#
+# Setup:
+#   source scripts/setup_tool_env.sh tool_sam2 sam2
+#
+# Or manually:
+#   conda create -n tool_sam2 python==3.10 -y
+#   conda activate tool_sam2
+#   pip install ray==2.47.1
+#   pip install -e .
+#   pip install -r requirements/tool-sam2.txt
+
+# PyTorch (install first, may need CUDA-specific version)
+torch==2.7.0
+torchvision 
+torchaudio
+git+https://github.com/facebookresearch/sam3.git
+
+
+
+

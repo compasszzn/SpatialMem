@@ -1,0 +1,187 @@
+{
+    "qwenvl": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.4
+      },
+      "conda_env": "tool_qwenvl",
+      "timeout": 600,
+      "args": {
+        "model_name": "/hpc2hdd/home/mpeng885/zzn_data/model/Qwen3-VL-8B-Instruct",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "molmo": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.4
+      },
+      "conda_env": "tool_vlm",
+      "timeout": 600,
+      "args": {
+        "model_name": "/hpc2hdd/home/mpeng885/zzn_data/model/Molmo-7B-D-0924",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "grounding_dino": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_grounding_dino",
+      "timeout": 600,
+      "args": {
+        "model_config_path": "/hpc2hdd/home/mpeng885/zzn/project/SpatialMem/third_party/GroundingDINO/groundingdino/config/GroundingDINO_SwinT_OGC.py",
+        "model_checkpoint_path": "/hpc2hdd/home/mpeng885/zzn/project/SpatialMem/third_party/GroundingDINO/weights/groundingdino_swint_ogc.pth",
+        "text_encoder_type": "/hpc2hdd/home/mpeng885/zzn_data/model/bert-base-uncased",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "vision_ops": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0
+      },
+      "conda_env": "tool_vlm",
+      "timeout": 600,
+      "args": {
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "metric_ops_cvbench_depth": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_vlm",
+      "timeout": 600,
+      "args": {
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "sam2": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_sam2",
+      "timeout": 600,
+      "args": {
+        "model_id":"facebook/sam2.1-hiera-small",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "sam3": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_sam3",
+      "timeout": 600,
+      "args": {
+        "checkpoint_path": "/hpc2hdd/home/mpeng885/zzn_data/vlm/toolshed/sam3/sam3.pt",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "moge": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_moge",
+      "timeout": 600,
+      "args": {
+        "model_path": "/hpc2hdd/home/mpeng885/zzn_data/vlm/toolshed/moge-2-vitl-normal/model.pt",
+        "pointcloud_save_dir": "outputs/agentic/pointclouds",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "unidepth": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_unidepth",
+      "timeout": 600,
+      "args": {
+        "model_path": "/hpc2hdd/home/mpeng885/zzn_data/vlm/toolshed/unidepth",
+        "pointcloud_save_dir": "outputs/agentic/pointclouds",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "depth_pro": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.1
+      },
+      "conda_env": "tool_depth",
+      "timeout": 600,
+      "args": {
+        "checkpoint_path": "/hpc2hdd/home/mpeng885/zzn_data/vlm/toolshed/depth_pro/depth_pro.pt",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "pointcloud_to_bbox": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0
+      },
+      "conda_env": "tool_bbox",
+      "timeout": 600,
+      "args": {
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "ovmono3d_srgpt":{
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.2
+      },
+      "conda_env": "tool_ovmono3d",
+      "timeout": 600,
+      "args": {
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "wilddet3d_srgpt": {
+      "num_actors": 1,
+      "resources": {
+        "num_gpus": 0.2
+      },
+      "conda_env": "tool_wilddet3d",
+      "timeout": 600,
+      "args": {
+        "checkpoint": "/hpc2hdd/home/mpeng885/zzn_data/model/wilddet3d/wilddet3d_alldata_all_prompt_v1.0.pt",
+        "lingbot_depth_model": "/hpc2hdd/home/mpeng885/zzn_data/model/lingbot-depth-postrain-dc-vitl14/model.pt",
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    },
+    "code_executor": {
+      "num_actors": 1,
+      "resources": {
+        "num_cpus": 1.0,
+        "num_gpus": 0
+      },
+      "conda_env": "toolshed",
+      "timeout": 600,
+      "args": {
+        "no_output_image": false,
+        "no_output_vars": false
+      }
+    }
+  }
+  
+  
