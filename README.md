@@ -52,6 +52,9 @@ SpatialMem/
 
 ## Environment & Installation
 
+> 📘 **完整的逐步安装说明见 [INSTALL.md](INSTALL.md)**（含每个工具环境的依赖、checkpoint 路径、常见冲突排查）。
+> 下面只给最简快速版本。
+
 ### 1. Base environment
 
 ```bash
