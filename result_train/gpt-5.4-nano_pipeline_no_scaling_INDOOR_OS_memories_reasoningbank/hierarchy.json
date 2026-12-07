@@ -1,0 +1,791 @@
+{
+  "schema": 3,
+  "Indoor": {
+    "OS": {
+      "confirmed": [
+        {
+          "trajectory": "<<ovmono3d__detect_3d_bbox>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the lamp, measured in meters?",
+          "task_id": "qspatialplus.0"
+        },
+        {
+          "trajectory": "<<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "query": "What is the width, height, length of the desk, measured in meters?",
+          "task_id": "qspatialplus.2_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_3d_bbox>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the night stand, measured in meters?",
+          "task_id": "qspatialplus.8_optimized"
+        },
+        {
+          "trajectory": "<<wilddet3d__detect_3d_bbox_from_text>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the mirror, measured in meters?",
+          "task_id": "qspatialplus.15_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the lamp, measured in meters?",
+          "task_id": "qspatialplus.24"
+        },
+        {
+          "trajectory": "<<moge__estimate_focal_length_px>> → <<moge__pointcloud_full>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the lamp, measured in meters?",
+          "task_id": "qspatialplus.24_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<sam2__segment_from_point>> → <<unidepth__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the width, height, length of the board, measured in meters?",
+          "task_id": "qspatialplus.31"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the board, measured in meters?",
+          "task_id": "qspatialplus.31_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the computer, measured in meters?",
+          "task_id": "qspatialplus.37"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the width, height, length of the bag, measured in meters?",
+          "task_id": "qspatialplus.38"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the bag, measured in meters?",
+          "task_id": "qspatialplus.38_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<sam2__segment_from_point>> → <<unidepth__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the pillow, measured in meters?",
+          "task_id": "qspatialplus.45_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<sam3__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the box, measured in meters?",
+          "task_id": "qspatialplus.53_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<moge__estimate_focal_length_px>> → <<moge__pointcloud_full>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the toys, measured in meters?",
+          "task_id": "qspatialplus.60_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<unidepth__estimate_focal_length_px>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the width, height, length of the table, measured in meters?",
+          "task_id": "qspatialplus.68"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam3__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<unidepth__estimate_focal_length_px>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the table, measured in meters?",
+          "task_id": "qspatialplus.68_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<pointcloud_to_bbox__detect_3d_bbox>> → <<unidepth__pointcloud_from_mask>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the width, height, length of the keyboard, measured in meters?",
+          "task_id": "qspatialplus.75"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<sam2__segment_from_bbox>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the width, height, length of the stationery, measured in meters?",
+          "task_id": "qspatialplus.76"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_from_mask>> → <<sam2__segment_from_bbox>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the stationery, measured in meters?",
+          "task_id": "qspatialplus.76_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the width, height, length of the painting, measured in meters?",
+          "task_id": "qspatialplus.82"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<sam3__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the painting, measured in meters?",
+          "task_id": "qspatialplus.82_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the width, height, length of the cup, measured in meters?",
+          "task_id": "qspatialplus.88"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<wilddet3d__detect_3d_bbox_from_bbox>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the cup, measured in meters?",
+          "task_id": "qspatialplus.88_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_full>> → <<wilddet3d__detect_3d_bbox_from_bbox>>",
+          "real_scores": [
+            1.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the towel, measured in meters?",
+          "task_id": "qspatialplus.94"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_full>> → <<pointcloud_to_bbox__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the clothes, measured in meters?",
+          "task_id": "qspatialplus.95_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<wilddet3d__detect_3d_bbox_from_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "query": "What is the width, height, length of the picture, measured in meters?",
+          "task_id": "qspatialplus.101_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<grounding_dino__detect_2d_bbox>> → <<wilddet3d__detect_3d_bbox_from_text>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the width, height, length of the fume hood, measured in meters?",
+          "task_id": "qspatialplus.107"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<grounding_dino__detect_2d_bbox>> → <<ovmono3d__detect_3d_bbox>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the fume hood, measured in meters?",
+          "task_id": "qspatialplus.107_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<wilddet3d__detect_3d_bbox_from_bbox>> → <<code_executor__eval>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the width, height, length of the books, measured in meters?",
+          "task_id": "qspatialplus.116"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<pointcloud_to_bbox__detect_3d_bbox>> → <<code_executor__eval>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "What is the width, height, length of the books, measured in meters?",
+          "task_id": "qspatialplus.116_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_full>> → <<wilddet3d__detect_3d_bbox_from_text>> → <<sam2__segment_from_bbox>> → <<wilddet3d__detect_3d_bbox_from_bbox>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "query": "What is the width, height, length of the coffee maker, measured in meters?",
+          "task_id": "qspatialplus.123_optimized"
+        }
+      ],
+      "in_trial": null
+    }
+  },
+  "__global_trajectory_stats__": {
+    "Indoor": {
+      "OS": {
+        "ovmono3d__detect_3d_bbox": {
+          "scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            0.6666666666666666,
+            0.5,
+            0.4,
+            0.3333333333333333
+          ]
+        },
+        "pointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.4
+          ]
+        },
+        "qwenvl__detect_3d_bbox": {
+          "scores": [
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.6666666666666666,
+            0.75,
+            0.6,
+            0.5,
+            0.42857142857142855,
+            0.375
+          ]
+        },
+        "wilddet3d__detect_3d_bbox_from_text": {
+          "scores": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5,
+            0.4
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0
+          ]
+        },
+        "moge__estimate_focal_length_px\u001fmoge__pointcloud_full\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001fsam2__segment_from_point\u001funidepth__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5,
+            0.4
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            0.6666666666666666,
+            0.5,
+            0.6,
+            0.5,
+            0.42857142857142855,
+            0.375
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fsam2__segment_from_point\u001funidepth__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fsam3__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.5,
+            0.4
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fmoge__estimate_focal_length_px\u001fmoge__pointcloud_full\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001funidepth__estimate_focal_length_px\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam3__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001funidepth__estimate_focal_length_px\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fpointcloud_to_bbox__detect_3d_bbox\u001funidepth__pointcloud_from_mask": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fsam2__segment_from_bbox\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001funidepth__pointcloud_from_mask\u001fsam2__segment_from_bbox\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001fsam3__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fwilddet3d__detect_3d_bbox_from_bbox": {
+          "scores": [
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.6666666666666666,
+            0.75,
+            0.8,
+            0.6666666666666666,
+            0.7142857142857143,
+            0.75,
+            0.6666666666666666
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_full\u001fwilddet3d__detect_3d_bbox_from_bbox": {
+          "scores": [
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_full\u001fpointcloud_to_bbox__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fqwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fwilddet3d__detect_3d_bbox_from_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.4
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fgrounding_dino__detect_2d_bbox\u001fwilddet3d__detect_3d_bbox_from_text": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fgrounding_dino__detect_2d_bbox\u001fovmono3d__detect_3d_bbox": {
+          "scores": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fwilddet3d__detect_3d_bbox_from_bbox\u001fcode_executor__eval": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fgrounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fpointcloud_to_bbox__detect_3d_bbox\u001fcode_executor__eval": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001funidepth__pointcloud_full\u001fwilddet3d__detect_3d_bbox_from_text\u001fsam2__segment_from_bbox\u001fwilddet3d__detect_3d_bbox_from_bbox": {
+          "scores": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.5,
+            0.6
+          ]
+        }
+      }
+    }
+  }
+}

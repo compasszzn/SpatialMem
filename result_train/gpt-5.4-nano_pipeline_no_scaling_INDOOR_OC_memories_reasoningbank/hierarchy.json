@@ -1,0 +1,631 @@
+{
+  "schema": 3,
+  "Indoor": {
+    "OC": {
+      "confirmed": [
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the night stand?",
+          "task_id": "qspatialplus.0"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the desk?",
+          "task_id": "qspatialplus.3_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__estimate_focal_length_px>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the lamp?",
+          "task_id": "qspatialplus.11"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam3__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the painting?",
+          "task_id": "qspatialplus.13_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__estimate_focal_length_px>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the dresser?",
+          "task_id": "qspatialplus.19_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the projector?",
+          "task_id": "qspatialplus.28"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the table?",
+          "task_id": "qspatialplus.34_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the stationery?",
+          "task_id": "qspatialplus.78_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the shoes?",
+          "task_id": "qspatialplus.88_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<depth_pro__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the box?",
+          "task_id": "qspatialplus.103_optimized"
+        },
+        {
+          "trajectory": "<<depth_pro__pointcloud_full>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the picture?",
+          "task_id": "qspatialplus.109"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<depth_pro__pointcloud_full>> → <<metric_ops__calculate_min_distance_between_object_and_camera>> → <<depth_pro__pointcloud_from_mask>> → <<code_executor__exec>>",
+          "real_scores": [
+            1.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the cup?",
+          "task_id": "qspatialplus.111"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_full>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the kitchen pan?",
+          "task_id": "qspatialplus.112"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_full>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the kitchen pan?",
+          "task_id": "qspatialplus.112_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<molmo__detect_points>> → <<qwenvl__detect_points>> → <<depth_pro__pointcloud_from_point>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the tray?",
+          "task_id": "qspatialplus.118"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<molmo__detect_points>> → <<qwenvl__detect_points>> → <<moge__pointcloud_from_point>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the tray?",
+          "task_id": "qspatialplus.118_optimized"
+        },
+        {
+          "trajectory": "<<unidepth__estimate_focal_length_px>> → <<depth_pro__pointcloud_full>> → <<sam2__segment_from_point>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+          "real_scores": [
+            0.0
+          ],
+          "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the coffee maker?",
+          "task_id": "qspatialplus.124"
+        }
+      ],
+      "in_trial": {
+        "trajectory": "<<unidepth__estimate_focal_length_px>> → <<depth_pro__pointcloud_full>> → <<sam3__segment_from_bbox>> → <<metric_ops__calculate_min_distance_between_object_and_camera>>",
+        "real_scores": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "runs_remaining": 1,
+        "query": "What is the approximate distance (in meters) between the camera (or the person filming) and the nearest point of the coffee maker?",
+        "task_id": "qspatialplus.124_optimized"
+      }
+    }
+  },
+  "__global_trajectory_stats__": {
+    "Indoor": {
+      "OC": {
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            0.75,
+            0.8,
+            0.8333333333333334,
+            0.8571428571428571,
+            0.875,
+            0.8888888888888888,
+            0.8,
+            0.8181818181818182,
+            0.8333333333333334,
+            0.8461538461538461,
+            0.8571428571428571,
+            0.8666666666666667,
+            0.875,
+            0.8823529411764706,
+            0.8888888888888888,
+            0.8947368421052632,
+            0.9,
+            0.9047619047619048,
+            0.9090909090909091,
+            0.8695652173913043,
+            0.875
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.875,
+            0.8888888888888888,
+            0.9,
+            0.9090909090909091,
+            0.9166666666666666
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__estimate_focal_length_px\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam3__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            0.6666666666666666,
+            0.5,
+            0.6
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__estimate_focal_length_px\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "running_means": [
+            0.0,
+            0.5,
+            0.6666666666666666,
+            0.75,
+            0.8
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fqwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8333333333333334
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fqwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9523809523809523,
+            0.9545454545454546,
+            0.9130434782608695
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9333333333333333
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fdepth_pro__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8333333333333334
+          ]
+        },
+        "depth_pro__pointcloud_full\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0
+          ],
+          "running_means": [
+            1.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fdepth_pro__pointcloud_full\u001fmetric_ops__calculate_min_distance_between_object_and_camera\u001fdepth_pro__pointcloud_from_mask\u001fcode_executor__exec": {
+          "scores": [
+            1.0
+          ],
+          "running_means": [
+            1.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_full\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_full\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.5,
+            0.6666666666666666,
+            0.75,
+            0.6
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fmolmo__detect_points\u001fqwenvl__detect_points\u001fdepth_pro__pointcloud_from_point\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fmolmo__detect_points\u001fqwenvl__detect_points\u001fmoge__pointcloud_from_point\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001fdepth_pro__pointcloud_full\u001fsam2__segment_from_point\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            0.0
+          ],
+          "running_means": [
+            0.0
+          ]
+        },
+        "unidepth__estimate_focal_length_px\u001fdepth_pro__pointcloud_full\u001fsam3__segment_from_bbox\u001fmetric_ops__calculate_min_distance_between_object_and_camera": {
+          "scores": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.25
+          ]
+        }
+      }
+    }
+  }
+}

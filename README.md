@@ -26,8 +26,15 @@ SpatialMem/
 │   └── run_*.sh                       # batch driver scripts per dataset / mode
 ├── third_party/              # vendored tool sources (grounding dino, unidepth, wilddet3d, ...)
 ├── data/                     # v3_test/, v3_train/, qspatialplus_test/
-└── result_train/             # trained hierarchy memories
+└── result_train/             # pretrained hierarchy memories (6 × hierarchy.json)
 ```
+
+Shipped here: `toolshed/`, `configs/`, `install_tools/`, `pipeline/`, and the six memory banks
+`result_train/*_memories_reasoningbank/hierarchy.json` (~770 KB).
+
+Not shipped: `third_party/` (vendored tool sources), `data/` (datasets), and anything produced by
+a run. See [Configuration](#configuration-paths--credentials-to-change) and [Datasets](#datasets)
+for how to provide them.
 
 ## Prerequisites
 
@@ -77,7 +84,7 @@ export WEIGHTS=/path/to/models    # your weights root
 
 2. **Relative data / memory paths** (no change needed if you keep the layout; the run scripts `cd` into `pipeline/` first):
    - datasets: `../data/{v3_test,v3_train,qspatialplus_test}`
-   - trained memory: `../result_train/*_memories_reasoningbank/`
+   - trained memory: `../result_train/*_memories_reasoningbank/` (shipped with the repo)
    - configs: `../configs/vision_our.json`
 
 3. **Credentials / LLM endpoint** — `cp .env.example .env` and set:
@@ -427,13 +434,18 @@ evolving, runs `induce_memory` in-place; with `--no-pipeline-evolve` it runs
 
 ## Datasets
 
-Only these are needed (git-ignored):
+The datasets are **not redistributed** here. Place them at these paths under the repo root; they
+stay git-ignored:
 
 | Path | Purpose |
 |------|---------|
 | `data/v3_test/{INDOOR_OS,INDOOR_OO,INDOOR_OC,OUTDOOR_OS,OUTDOOR_OO,OUTDOOR_OC}/` | evaluation splits |
 | `data/v3_train/` | train splits for memory induction |
 | `data/qspatialplus_test/` | Q-Spatial+ annotations + images |
+
+The six shipped memories were induced with `gpt-5.4-nano` on `data/v3_train/` by
+`pipeline/run_pipeline_no_scaling_our_train.sh`, one bank per split. Inference on a split needs the
+matching `data/v3_test/<SPLIT>/` directory; re-running the train script rebuilds the bank.
 
 ## Troubleshooting
 

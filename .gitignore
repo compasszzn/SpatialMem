@@ -14,12 +14,20 @@ api.key
 # --- Large local assets (copied in for running, not version-controlled) ---
 data/
 third_party/
-result_train/
 result_*/
 results/
 outputs/
 checkpoints/
 toolshed/tooltest/
+
+# Reference memory banks that ship with the repository (~770 KB total).
+# Each parent directory has to be re-included first: a file cannot be
+# un-ignored while one of its parent directories is still excluded.
+!result_train/
+result_train/*
+!result_train/*_memories_reasoningbank/
+result_train/*_memories_reasoningbank/*
+!result_train/*_memories_reasoningbank/hierarchy.json
 
 # --- Editor / tooling ---
 .vscode/

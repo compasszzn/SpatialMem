@@ -1,0 +1,476 @@
+{
+  "schema": 3,
+  "Indoor": {
+    "OO": {
+      "confirmed": [
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the night stand and the bed (in meters)?",
+          "task_id": "qspatialplus.0"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<sam3__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the lamp and the bed (in meters)?",
+          "task_id": "qspatialplus.2_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the sofa and the cabinet (in meters)?",
+          "task_id": "qspatialplus.9"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between two monitor (in meters)?",
+          "task_id": "qspatialplus.10_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the phone and the television (in meters)?",
+          "task_id": "qspatialplus.16_optimized"
+        },
+        {
+          "trajectory": "<<grounding_dino__detect_2d_bbox>> → <<unidepth__estimate_focal_length_px>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_point>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the desk and the cabinet (in meters)?",
+          "task_id": "qspatialplus.22_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the lamp and the blanket (in meters)?",
+          "task_id": "qspatialplus.29_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam3__segment_from_bbox>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the television and the bottle (in meters)?",
+          "task_id": "qspatialplus.36_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the chair and the picture (in meters)?",
+          "task_id": "qspatialplus.45_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_point>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the shelves and the toys (in meters)?",
+          "task_id": "qspatialplus.52_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam3__segment_from_bbox>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the box and the coffee maker (in meters)?",
+          "task_id": "qspatialplus.61_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_full>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the chair and the box (in meters)?",
+          "task_id": "qspatialplus.67_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__pointcloud_full>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the bin and the microwave (in meters)?",
+          "task_id": "qspatialplus.73"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<unidepth__pointcloud_full>> → <<unidepth__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the bin and the microwave (in meters)?",
+          "task_id": "qspatialplus.73_optimized"
+        },
+        {
+          "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam2__segment_from_bbox>> → <<moge__estimate_focal_length_px>> → <<moge__pointcloud_full>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+          "real_scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "query": "Measuring from the closest point of each object, what is the direct distance between the bowl and the fume hood (in meters)?",
+          "task_id": "qspatialplus.79_optimized"
+        }
+      ],
+      "in_trial": {
+        "trajectory": "<<qwenvl__detect_2d_bbox>> → <<sam3__segment_from_bbox>> → <<moge__pointcloud_full>> → <<moge__pointcloud_from_mask>> → <<metric_ops__calculate_min_distance_between_objects>>",
+        "real_scores": [
+          1.0
+        ],
+        "runs_remaining": 4,
+        "query": "Measuring from the closest point of each object, what is the direct distance between the window and the cabinet (in meters)?",
+        "task_id": "qspatialplus.85_optimized"
+      }
+    }
+  },
+  "__global_trajectory_stats__": {
+    "Indoor": {
+      "OO": {
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.3333333333333333
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001fsam3__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.6666666666666666,
+            0.5
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.5,
+            0.6,
+            0.5,
+            0.42857142857142855
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001fqwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.5,
+            0.4
+          ]
+        },
+        "grounding_dino__detect_2d_bbox\u001funidepth__estimate_focal_length_px\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_point\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.2
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            0.6666666666666666,
+            0.5,
+            0.6,
+            0.6666666666666666,
+            0.5714285714285714,
+            0.625,
+            0.6666666666666666,
+            0.7,
+            0.6363636363636364
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam3__segment_from_bbox\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0,
+            1.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            0.6666666666666666,
+            0.75,
+            0.8,
+            0.8333333333333334,
+            0.7142857142857143,
+            0.625,
+            0.5555555555555556
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_point\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8,
+            0.6666666666666666
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam3__segment_from_bbox\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.5,
+            0.3333333333333333,
+            0.5,
+            0.4
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_full\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__pointcloud_full\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001funidepth__pointcloud_full\u001funidepth__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            0.5,
+            0.3333333333333333,
+            0.25,
+            0.2
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam2__segment_from_bbox\u001fmoge__estimate_focal_length_px\u001fmoge__pointcloud_full\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "running_means": [
+            1.0,
+            1.0,
+            0.6666666666666666,
+            0.5,
+            0.4
+          ]
+        },
+        "qwenvl__detect_2d_bbox\u001fsam3__segment_from_bbox\u001fmoge__pointcloud_full\u001fmoge__pointcloud_from_mask\u001fmetric_ops__calculate_min_distance_between_objects": {
+          "scores": [
+            1.0
+          ],
+          "running_means": [
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}
