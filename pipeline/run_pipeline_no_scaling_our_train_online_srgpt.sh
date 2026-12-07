@@ -37,11 +37,11 @@ DATASETS=(
   # OUTDOOR_OO
   # OUTDOOR_OC
   
-  height_data
-  width_data
-  distance_data
-  horizontal_distance_data
-  vertical_distance_data
+  srgpt_height_data
+  srgpt_width_data
+  srgpt_distance_data
+  srgpt_horizontal_distance_data
+  srgpt_vertical_distance_data
   
   # Qspatial_scannet_OO
   # Qspatial_scannet_OS

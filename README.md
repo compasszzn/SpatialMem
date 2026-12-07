@@ -434,14 +434,34 @@ evolving, runs `induce_memory` in-place; with `--no-pipeline-evolve` it runs
 
 ## Datasets
 
-The datasets are **not redistributed** here. Place them at these paths under the repo root; they
-stay git-ignored:
+Annotation + image archives are hosted on Hugging Face:
+**https://huggingface.co/datasets/compasszzn/MetricBench**
 
-| Path | Purpose |
-|------|---------|
-| `data/v3_test/{INDOOR_OS,INDOOR_OO,INDOOR_OC,OUTDOOR_OS,OUTDOOR_OO,OUTDOOR_OC}/` | evaluation splits |
-| `data/v3_train/` | train splits for memory induction |
-| `data/qspatialplus_test/` | Q-Spatial+ annotations + images |
+```bash
+cd "$SM" && mkdir -p data && cd data
+for z in v3_train v3_test; do
+    curl -L -O "https://huggingface.co/datasets/compasszzn/MetricBench/resolve/main/$z.zip"
+    unzip -q "$z.zip"     # extracts as v3_train/ and v3_test/
+done
+```
+
+Each archive unpacks straight into the paths the pipeline expects and stays git-ignored:
+
+| Archive | Splits | Size |
+|---------|--------|------|
+| `v3_train.zip` | `INDOOR_{OS,OO,OC}`, `OUTDOOR_{OS,OO,OC}` | 175 MB |
+| `v3_test.zip` | `INDOOR_{OS,OO,OC}`, `OUTDOOR_{OS,OO,OC}`, `Qspatialplus_OO`, `Qspatial_scannet_{OO,OS}`, `blink_depth`, `cvbench_{depth,distance,relation}`, `mmsi` | 609 MB |
+
+Every archive is self-contained: each annotation's `image_filename` resolves inside the extracted
+tree, so no extra download is needed for these splits.
+
+The SpatialRGPT-Bench splits (`srgpt_distance_data`, `srgpt_height_data`, `srgpt_width_data`,
+`srgpt_horizontal_distance_data`, `srgpt_vertical_distance_data`) are **annotations only** in this
+repository. Their images come from the SpatialRGPT-Bench release and must be placed at
+`data/v3_test/<split>/images/`.
+
+Q-Spatial+ (`data/qspatialplus_test/`) is used by the online Q-Spatial runs and is not part of the
+two archives above.
 
 The six shipped memories were induced with `gpt-5.4-nano` on `data/v3_train/` by
 `pipeline/run_pipeline_no_scaling_our_train.sh`, one bank per split. Inference on a split needs the
