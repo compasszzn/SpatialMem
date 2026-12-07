@@ -1,5 +1,7 @@
 # SpatialMem
 
+**SpatialMem: Building Quantitative Spatial Reasoning Agents with Hierarchical Memory** — accepted at **EACL 2027**.
+
 Tool-augmented spatial reasoning with **hierarchical reasoning-bank memory**, built on top of
 [SpaceTools](https://github.com/spacetools/SpaceTools).
 
@@ -397,6 +399,20 @@ Only these are needed (git-ignored):
 | slow first launch | vision tools download HuggingFace weights on first use (~30 GB). |
 
 ## Citation
+
+**SpatialMem: Building Quantitative Spatial Reasoning Agents with Hierarchical Memory** (EACL 2027).
+
+```bibtex
+@inproceedings{spatialmem2027,
+    title     = {SpatialMem: Building Quantitative Spatial Reasoning Agents with Hierarchical Memory},
+    booktitle = {Proceedings of the 2027 Conference of the European Chapter of the Association for Computational Linguistics (EACL)},
+    year      = {2027},
+    note      = {Accepted at EACL 2027}
+}
+```
+
+This work is built on SpaceTools. If you use the underlying tool-augmented framework, please also
+cite:
 
 ```bibtex
 @misc{chen2025spacetoolstoolaugmentedspatialreasoning,
