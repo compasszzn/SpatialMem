@@ -20,7 +20,7 @@
       "conda_env": "tool_sam3",
       "timeout": 600,
       "args": {
-        "checkpoint_path": "/hpc2hdd/home/mpeng885/zzn_data/vlm/toolshed/sam3/sam3.pt",
+        "checkpoint_path": "/path/to/models/vlm/toolshed/sam3/sam3.pt",
         "no_output_image": false,
         "no_output_vars": false
       }

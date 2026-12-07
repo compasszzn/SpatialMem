@@ -159,7 +159,7 @@ for DATASET_NAME in "${DATASETS[@]}"; do
         --memory_mode "reasoningbank" \
         --optimized-trajectory-score "${OPT_SCORE[${DATASET_NAME}]}" \
         --api-key "${OPENAI_API_KEY:?set OPENAI_API_KEY}" \
-        --base-url "https://35.aigcbest.top/v1"; then
+        --base-url "${OPENAI_BASE_URL:-https://api.openai.com/v1}"; then
       echo "[done] ${DATASET_NAME}: pipeline exited cleanly."
       break
     else

@@ -569,7 +569,7 @@ def main() -> int:
     parser.add_argument("--save-pipeline", action="store_true", help="Write pipeline.json per item (slower, larger).")
     parser.add_argument("--max-iterations", type=int, default=10)
     parser.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", ""), help="Or set OPENAI_API_KEY.")
-    parser.add_argument("--base-url", default="https://35.aigcbest.top/v1", help="Optional OpenAI-compatible base URL.")
+    parser.add_argument("--base-url", default="https://api.openai.com/v1", help="Optional OpenAI-compatible base URL.")
     parser.add_argument(
         "--results-jsonl",
         type=Path,

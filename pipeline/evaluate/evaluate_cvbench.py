@@ -66,16 +66,16 @@ def _make_client(model: str) -> OpenAI:
     m = model.lower()
     if "gpt" in m:
         return OpenAI(
-            base_url=os.environ.get("OPENAI_BASE_URL", "https://35.aigcbest.top/v1"),
+            base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
             api_key=os.environ.get("OPENAI_API_KEY", ""),
         )
     if "gemini" in m or "claude" in m:
         return OpenAI(
-            base_url=os.environ.get("OPENAI_BASE_URL_ALT", "https://api2.aigcbest.top/v1"),
+            base_url=os.environ.get("OPENAI_BASE_URL_ALT", "https://api.openai.com/v1"),
             api_key=os.environ.get("OPENAI_API_KEY_ALT", ""),
         )
     return OpenAI(
-        base_url=os.environ.get("OPENAI_BASE_URL", "https://35.aigcbest.top/v1"),
+        base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         api_key=os.environ.get("OPENAI_API_KEY", ""),
     )
 

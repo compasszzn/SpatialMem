@@ -141,7 +141,7 @@ for DATASET_NAME in "${DATASETS[@]}"; do
         --criteria "gt" \
         --memory_mode "reasoningbank" \
         --api-key "${OPENAI_API_KEY:?set OPENAI_API_KEY}" \
-        --base-url "https://35.aigcbest.top/v1"; then
+        --base-url "${OPENAI_BASE_URL:-https://api.openai.com/v1}"; then
       echo "[done] ${DATASET_NAME}: pipeline exited cleanly."
       break
     else

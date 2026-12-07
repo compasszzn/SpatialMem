@@ -85,7 +85,7 @@ def main():
     )
     parser.add_argument(
         "--image",
-        default="/hpc2hdd/home/mpeng885/zzn/project/SpaceTools-Toolshed/data/stage3_vlm/SUNRGBD_OS/images/SUNRGBD/kv2/kinect2data/000199_2014-06-02_15-35-11_260595134347_rgbf000034-resize/image/0000034.jpg",
+        default="/path/to/image.jpg",
         help="Path to image (optional)",
     )
     parser.add_argument(
@@ -146,7 +146,7 @@ def main():
 
 Prefer the smallest tool chain that answers the question; use wilddet3d when the user only needs 3D size from a single RGB view and a category (or box/point) prompt."""
 
-    base_url = os.environ.get("OPENAI_BASE_URL", "https://35.aigcbest.top/v1")
+    base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
     api_key = os.environ.get(
         "OPENAI_API_KEY",
         os.environ.get("OPENAI_API_KEY", ""),

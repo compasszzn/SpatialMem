@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = Path(__file__).resolve().parents[2]
 
 DEFAULT_METADATA = Path(
-    "/hpc2hdd/home/mpeng885/zzn_data/vlm/processed_data/nuScenes/metadata/test/nuscenes_frame_metadata_test.json"
+    "/path/to/nuscenes_frame_metadata_test.json"
 )
 # Default REL (``file_path_color``) when no positional is passed — run: ``python test.py``
 DEFAULT_REL = (
@@ -72,7 +72,7 @@ def resolve_image_path(rel: str) -> Path:
     rel_n = norm_rel(rel)
     candidates = [
         REPO / "data/stage3_vlm/Hypersim_OC/images" / rel_n,
-        Path.home() / "zzn_data/vlm/datasets_clip" / rel_n,
+        Path("/path/to/datasets_clip") / rel_n,
     ]
     for p in candidates:
         if p.is_file():

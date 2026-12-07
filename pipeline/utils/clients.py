@@ -35,7 +35,7 @@ class GPT_Client:
             {"role": "user", "content": "hi"},
         ])
         """
-        self.client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""), base_url="https://35.aigcbest.top/v1")
+        self.client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""), base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"))
         chat_completion = self.client.chat.completions.create(
             model=self.model_name,
             messages=messages,
@@ -97,7 +97,7 @@ class GPT4V_Client:
         ]
         self.client = OpenAI(
             api_key=os.environ.get("OPENAI_API_KEY", ""),
-            base_url="https://35.aigcbest.top/v1",
+            base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         )
         response = self.client.chat.completions.create(
             model=self.model_name,
@@ -129,7 +129,7 @@ class GPT4V_Client:
         messages.append({"role": "user", "content": content})
         self.client = OpenAI(
             api_key=os.environ.get("OPENAI_API_KEY", ""),
-            base_url="https://35.aigcbest.top/v1",
+            base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         )
         response = self.client.chat.completions.create(
             model=self.model_name,
@@ -182,7 +182,7 @@ class GPT5V_Client:
         ]
         self.client = OpenAI(
             api_key=os.environ.get("OPENAI_API_KEY", ""),
-            base_url="https://35.aigcbest.top/v1",
+            base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         )
         response = self.client.chat.completions.create(
             model=self.model_name,
@@ -214,7 +214,7 @@ class GPT5V_Client:
         messages.append({"role": "user", "content": content})
         self.client = OpenAI(
             api_key=os.environ.get("OPENAI_API_KEY", ""),
-            base_url="https://35.aigcbest.top/v1",
+            base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         )
         response = self.client.chat.completions.create(
             model=self.model_name,
@@ -267,7 +267,7 @@ class GPT5_4V_Client:
         ]
         self.client = OpenAI(
             api_key=os.environ.get("OPENAI_API_KEY", ""),
-            base_url="https://35.aigcbest.top/v1",
+            base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         )
         response = self.client.chat.completions.create(
             model=self.model_name,
@@ -299,7 +299,7 @@ class GPT5_4V_Client:
         messages.append({"role": "user", "content": content})
         self.client = OpenAI(
             api_key=os.environ.get("OPENAI_API_KEY", ""),
-            base_url="https://35.aigcbest.top/v1",
+            base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
         )
         response = self.client.chat.completions.create(
             model=self.model_name,

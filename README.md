@@ -44,6 +44,34 @@ Every conda environment must share the **same Python (3.10)** and **Ray (2.47.1)
 
 ---
 
+## Configuration (paths & credentials to change)
+
+This repository ships **placeholder paths** — set them to your own environment before running.
+
+1. **Model weights** — in every `configs/vision_our*.json`, replace:
+   - `/path/to/models/...` → your model root (Qwen3-VL, Molmo, bert-base-uncased, sam3, moge, unidepth, depth_pro, wilddet3d, lingbot-depth)
+   - `/path/to/SpatialMem/third_party/GroundingDINO/...` → your checkout's `third_party/GroundingDINO/...`
+
+   Bulk edit from the repo root:
+   ```bash
+   sed -i "s#/path/to/SpatialMem#$PWD#g; s#/path/to/models#/your/models/root#g" configs/vision_our*.json
+   ```
+
+2. **Relative data / memory paths** (no change needed if you keep the layout; the run scripts `cd` into `pipeline/` first):
+   - datasets: `../data/{v3_test,v3_train,qspatialplus_test}`
+   - trained memory: `../result_train/*_memories_reasoningbank/`
+   - configs: `../configs/vision_our.json`
+
+3. **Credentials / LLM endpoint** — `cp .env.example .env` and set:
+   - `OPENAI_API_KEY` (required — run scripts fail fast if unset)
+   - `OPENAI_BASE_URL` (scripts use `${OPENAI_BASE_URL:-https://api.openai.com/v1}`)
+
+   The Python providers default to `https://api.openai.com/v1` and read `OPENAI_BASE_URL` from the environment.
+
+4. **Vendored tool sources** live under `third_party/` (not committed). Download/place them per the per-tool sections below.
+
+---
+
 ## Installation
 
 ### 1. Base environment
