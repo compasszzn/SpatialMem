@@ -48,13 +48,31 @@ Every conda environment must share the **same Python (3.10)** and **Ray (2.47.1)
 
 This repository ships **placeholder paths** — set them to your own environment before running.
 
+**Path conventions.** All commands below use two shell variables:
+
+| Variable | Meaning |
+|----------|---------|
+| `$SM` | absolute path to your local checkout of this repository |
+| `$WEIGHTS` | absolute directory holding the model weights |
+
+Set them once per shell before running anything:
+
+```bash
+export SM=/path/to/SpatialMem     # your checkout
+export WEIGHTS=/path/to/models    # your weights root
+```
+
+`/path/to/SpatialMem` and `/path/to/models` are the literal placeholders in
+`configs/vision_our*.json`; keep `$WEIGHTS` equal to whatever you replace `/path/to/models` with.
+
 1. **Model weights** — in every `configs/vision_our*.json`, replace:
    - `/path/to/models/...` → your model root (Qwen3-VL, Molmo, bert-base-uncased, sam3, moge, unidepth, depth_pro, wilddet3d, lingbot-depth)
    - `/path/to/SpatialMem/third_party/GroundingDINO/...` → your checkout's `third_party/GroundingDINO/...`
 
    Bulk edit from the repo root:
    ```bash
-   sed -i "s#/path/to/SpatialMem#$PWD#g; s#/path/to/models#/your/models/root#g" configs/vision_our*.json
+   cd "$SM"
+   sed -i "s#/path/to/SpatialMem#$SM#g; s#/path/to/models#$WEIGHTS#g" configs/vision_our*.json
    ```
 
 2. **Relative data / memory paths** (no change needed if you keep the layout; the run scripts `cd` into `pipeline/` first):
@@ -80,7 +98,7 @@ This repository ships **placeholder paths** — set them to your own environment
 conda create -n toolshed python==3.10 -y
 conda activate toolshed
 
-cd ~/zzn/project/SpatialMem
+cd "$SM"
 pip install -e .
 ```
 
@@ -108,8 +126,8 @@ Two helper scripts are provided:
 The per-tool sections below give the exact commands. After creating an env, always
 `pip install -e .` inside it so the tool can `import toolshed`.
 
-> Below, `$SM` = the repository root (e.g. `~/zzn/project/SpatialMem`), and `$WEIGHTS` = wherever
-> you store model weights (referenced by absolute path in `configs/vision_our.json`).
+> Below, `$SM` and `$WEIGHTS` are the variables defined in
+> [Configuration](#configuration-paths--credentials-to-change).
 
 ### 3. Per-tool installation
 
@@ -124,7 +142,7 @@ pip install -r install_tools/requirements/tool-qwenvl.txt
 
 Weights: **Qwen3-VL-8B-Instruct** — https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct
 ```bash
-huggingface-cli download Qwen/Qwen3-VL-8B-Instruct --local-dir $WEIGHTS/Qwen3-VL-8B-Instruct
+huggingface-cli download Qwen/Qwen3-VL-8B-Instruct --local-dir "$WEIGHTS/Qwen3-VL-8B-Instruct"
 ```
 
 #### molmo / vision_ops / metric_ops (`tool_vlm`)
@@ -141,7 +159,7 @@ source install_tools/setup_tool_env.sh tool_vlm vlm
 
 Weights (only Molmo needs them): **Molmo-7B-D-0924** — https://huggingface.co/allenai/Molmo-7B-D-0924
 ```bash
-huggingface-cli download allenai/Molmo-7B-D-0924 --local-dir $WEIGHTS/Molmo-7B-D-0924
+huggingface-cli download allenai/Molmo-7B-D-0924 --local-dir "$WEIGHTS/Molmo-7B-D-0924"
 ```
 `vision_ops` and `metric_ops` are code-only (no weights).
 
@@ -159,11 +177,11 @@ pip install git+https://github.com/IDEA-Research/GroundingDINO.git --no-build-is
 Weights: **GroundingDINO SwinT** — https://huggingface.co/ShilongLiu/GroundingDINO
 ```bash
 huggingface-cli download ShilongLiu/GroundingDINO groundingdino_swint_ogc.pth \
-    --local-dir $SM/third_party/GroundingDINO/weights
+    --local-dir "$SM/third_party/GroundingDINO/weights"
 ```
 Text encoder: **bert-base-uncased** — https://huggingface.co/google-bert/bert-base-uncased
 ```bash
-huggingface-cli download google-bert/bert-base-uncased --local-dir $WEIGHTS/bert-base-uncased
+huggingface-cli download google-bert/bert-base-uncased --local-dir "$WEIGHTS/bert-base-uncased"
 ```
 The config/weights paths already point into `third_party/GroundingDINO/`.
 
@@ -188,7 +206,7 @@ pip install -r install_tools/requirements/tool-sam3.txt
 
 Weights: **SAM3** — https://huggingface.co/facebook/sam3
 ```bash
-huggingface-cli download facebook/sam3 sam3.pt --local-dir $WEIGHTS/sam3
+huggingface-cli download facebook/sam3 sam3.pt --local-dir "$WEIGHTS/sam3"
 ```
 
 #### moge — MoGe-2 depth (`tool_moge`)
@@ -202,7 +220,7 @@ pip install git+https://github.com/microsoft/MoGe.git
 
 Weights: **MoGe-2 ViT-L (normal)** — https://huggingface.co/Ruicheng/moge-2-vitl-normal
 ```bash
-huggingface-cli download Ruicheng/moge-2-vitl-normal --local-dir $WEIGHTS/moge-2-vitl-normal
+huggingface-cli download Ruicheng/moge-2-vitl-normal --local-dir "$WEIGHTS/moge-2-vitl-normal"
 ```
 
 #### unidepth — UniDepth v2 (`tool_unidepth`)
@@ -216,7 +234,7 @@ pip install -r install_tools/requirements/tool-unidepth.txt
 
 Weights: **UniDepth v2 ViT-L** — https://huggingface.co/lpiccinelli/unidepth-v2-vitl14
 ```bash
-huggingface-cli download lpiccinelli/unidepth-v2-vitl14 --local-dir $WEIGHTS/unidepth
+huggingface-cli download lpiccinelli/unidepth-v2-vitl14 --local-dir "$WEIGHTS/unidepth"
 ```
 
 #### depth_pro — DepthPro (`tool_depth`)
@@ -229,7 +247,7 @@ source install_tools/setup_tool_env.sh tool_depth depth
 
 Weights: **Apple DepthPro** — https://huggingface.co/apple/DepthPro
 ```bash
-huggingface-cli download apple/DepthPro depth_pro.pt --local-dir $WEIGHTS
+huggingface-cli download apple/DepthPro depth_pro.pt --local-dir "$WEIGHTS"
 ```
 
 #### pointcloud_to_bbox — 3D bounding box (`tool_bbox`)
@@ -279,11 +297,11 @@ pip install -r third_party/WildDet3D/requirements.txt
 
 Weights: **WildDet3D** — https://huggingface.co/allenai/WildDet3D
 ```bash
-huggingface-cli download allenai/WildDet3D wilddet3d_alldata_all_prompt_v1.0.pt --local-dir $WEIGHTS/wilddet3d
+huggingface-cli download allenai/WildDet3D wilddet3d_alldata_all_prompt_v1.0.pt --local-dir "$WEIGHTS/wilddet3d"
 ```
 Depth backend: **LingBot-Depth** — https://huggingface.co/robbyant/lingbot-depth-postrain-dc-vitl14
 ```bash
-huggingface-cli download robbyant/lingbot-depth-postrain-dc-vitl14 --local-dir $WEIGHTS/lingbot-depth-postrain-dc-vitl14
+huggingface-cli download robbyant/lingbot-depth-postrain-dc-vitl14 --local-dir "$WEIGHTS/lingbot-depth-postrain-dc-vitl14"
 ```
 
 #### code_executor — Python code tool (`toolshed`)
@@ -324,7 +342,7 @@ PY
 ### 5. Environment variables / LLM provider
 
 ```bash
-cd ~/zzn/project/SpatialMem
+cd "$SM"
 cp .env.example .env
 set -a; source .env; set +a
 ```
@@ -344,7 +362,7 @@ gateways reject together with function tools — in that case use a non-`gpt-5*`
 
 ```bash
 conda activate toolshed
-cd ~/zzn/project/SpatialMem/pipeline
+cd "$SM/pipeline"
 
 python -c "import memory_hierarchy, prompts.memory_instruction, utils.clients"
 python -c "import agentic_qspatialplus_memory, pipeline_memory"
@@ -381,7 +399,7 @@ All scripts `cd` into `pipeline/`, read `../data/` and `../configs/`, and write 
 
 ```bash
 conda activate toolshed
-cd ~/zzn/project/SpatialMem
+cd "$SM"
 set -a; source .env; set +a
 bash pipeline/run_pipeline_no_scaling_our_infer.sh
 ```
