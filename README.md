@@ -337,13 +337,16 @@ print(get_toolkit().calculator.add(4, 5).value)   # -> 9
 
 Batch driver scripts in `pipeline/`:
 
-| Script | Mode |
-|--------|------|
-| `run_pipeline_no_scaling_our_train.sh` | build / evolve the hierarchy memory on train splits |
-| `run_pipeline_no_scaling_our_infer.sh` | inference — load a frozen train memory, inject top-k confirmed trajectories |
-| `run_pipeline_no_scaling_our_infer_no_memory.sh` | ablation without memory |
-| `run_pipeline_no_scaling_our_infer_case_study.sh` | case-study dumps |
-| `run_pipeline_scaling_our.sh` | multi-trial scaling runs |
+| Script | Data | Mode |
+|--------|------|------|
+| `run_pipeline_no_scaling_our_train.sh` | `v3_train` | build / evolve the hierarchy memory (train) |
+| `run_pipeline_no_scaling_our_infer.sh` | `v3_test` (INDOOR/OUTDOOR) | inference — load a frozen memory, inject top-k confirmed trajectories |
+| `run_pipeline_no_scaling_our_infer_no_memory.sh` | `v3_test` | ablation without memory |
+| `run_pipeline_no_scaling_our_train_online.sh` | `v3_test` (Q-Spatial/ScanNet) | online evolve on test questions |
+| `run_pipeline_no_scaling_our_infer_other.sh` | `v3_test/blink_depth` | cross-benchmark inference (BLINK) |
+| `run_pipeline_no_scaling_our_infer_other_no_memory.sh` | `v3_test` (Q-Spatial/ScanNet) | cross-benchmark, without memory |
+| `run_pipeline_no_scaling_our_train_online_srgpt.sh` | `v3_test` (SpatialRGPT) | online evolve (SpatialRGPT) |
+| `run_pipeline_no_scaling_our_infer_case_study.sh` | `v3_test` | qualitative case-study dumps |
 
 All scripts `cd` into `pipeline/`, read `../data/` and `../configs/`, and write results under
 `pipeline/result_infer*/`. Example:
