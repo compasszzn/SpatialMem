@@ -25,7 +25,7 @@ SpatialMem/
 │   ├── evaluate/  prompts/  utils/  static/
 │   └── run_*.sh                       # batch driver scripts per dataset / mode
 ├── third_party/              # vendored tool sources (grounding dino, unidepth, wilddet3d, ...)
-├── data/                     # v3_test/, v3_train/, qspatialplus_test/
+├── data/                     # v3_test/ (INDOOR,OUTDOOR), other_test/, v3_train/, qspatialplus_test/
 └── result_train/             # pretrained hierarchy memories (6 × hierarchy.json)
 ```
 
@@ -83,7 +83,8 @@ export WEIGHTS=/path/to/models    # your weights root
    ```
 
 2. **Relative data / memory paths** (no change needed if you keep the layout; the run scripts `cd` into `pipeline/` first):
-   - datasets: `../data/{v3_test,v3_train,qspatialplus_test}`
+   - datasets: `../data/v3_test/` (INDOOR/OUTDOOR), `../data/other_test/` (everything else),
+     `../data/v3_train/`, `../data/qspatialplus_test/`
    - trained memory: `../result_train/*_memories_reasoningbank/` (shipped with the repo)
    - configs: `../configs/vision_our.json`
 
@@ -395,11 +396,15 @@ Batch driver scripts in `pipeline/`:
 | `run_pipeline_no_scaling_our_train.sh` | `v3_train` | build / evolve the hierarchy memory (train) |
 | `run_pipeline_no_scaling_our_infer.sh` | `v3_test` (INDOOR/OUTDOOR) | inference — load a frozen memory, inject top-k confirmed trajectories |
 | `run_pipeline_no_scaling_our_infer_no_memory.sh` | `v3_test` | ablation without memory |
-| `run_pipeline_no_scaling_our_train_online.sh` | `v3_test` (Q-Spatial/ScanNet) | online evolve on test questions |
-| `run_pipeline_no_scaling_our_infer_other.sh` | `v3_test/blink_depth` | cross-benchmark inference (BLINK) |
-| `run_pipeline_no_scaling_our_infer_other_no_memory.sh` | `v3_test` (Q-Spatial/ScanNet) | cross-benchmark, without memory |
-| `run_pipeline_no_scaling_our_train_online_srgpt.sh` | `v3_test` (SpatialRGPT) | online evolve (SpatialRGPT) |
+| `run_pipeline_no_scaling_our_train_online.sh` | `other_test` (Q-Spatial/ScanNet) | online evolve on test questions |
+| `run_pipeline_no_scaling_our_infer_other.sh` | `other_test/blink_depth` | cross-benchmark inference (BLINK) |
+| `run_pipeline_no_scaling_our_infer_other_no_memory.sh` | `other_test` (Q-Spatial/ScanNet) | cross-benchmark, without memory |
+| `run_pipeline_no_scaling_our_train_online_srgpt.sh` | `other_test` (SpatialRGPT) | online evolve (SpatialRGPT) |
 | `run_pipeline_no_scaling_our_infer_case_study.sh` | `v3_test` | qualitative case-study dumps |
+
+`data/v3_test/` holds the six v3 splits (`INDOOR_*`, `OUTDOOR_*`); every other benchmark (BLINK,
+CV-Bench, MMSI, Q-Spatial, SpatialRGPT) lives under `data/other_test/`. Each script resolves the
+base from the split name, so a commented-out `INDOOR_*`/`OUTDOOR_*` entry still resolves correctly.
 
 All scripts `cd` into `pipeline/`, read `../data/` and `../configs/`, and write results under
 `pipeline/result_infer*/`. Example:
@@ -434,14 +439,18 @@ evolving, runs `induce_memory` in-place; with `--no-pipeline-evolve` it runs
 
 ## Datasets
 
-Annotation + image archives are hosted on Hugging Face:
+All annotation + image archives live in one Hugging Face dataset repo:
 **https://huggingface.co/datasets/compasszzn/MetricBench**
+
+`v3_train.zip` and `v3_test.zip` carry the v3 train / test splits; `other_test.zip` carries the
+remaining benchmarks (Q-Spatial, Q-Spatial/ScanNet, BLINK, CV-Bench, MMSI). Download and unpack
+them all into `data/`:
 
 ```bash
 cd "$SM" && mkdir -p data && cd data
-for z in v3_train v3_test; do
+for z in v3_train v3_test other_test; do
     curl -L -O "https://huggingface.co/datasets/compasszzn/MetricBench/resolve/main/$z.zip"
-    unzip -q "$z.zip"     # extracts as v3_train/ and v3_test/
+    unzip -q "$z.zip"     # extracts as v3_train/, v3_test/ and other_test/
 done
 ```
 
@@ -450,7 +459,8 @@ Each archive unpacks straight into the paths the pipeline expects and stays git-
 | Archive | Splits | Size |
 |---------|--------|------|
 | `v3_train.zip` | `INDOOR_{OS,OO,OC}`, `OUTDOOR_{OS,OO,OC}` | 175 MB |
-| `v3_test.zip` | `INDOOR_{OS,OO,OC}`, `OUTDOOR_{OS,OO,OC}`, `Qspatialplus_OO`, `Qspatial_scannet_{OO,OS}`, `blink_depth`, `cvbench_{depth,distance,relation}`, `mmsi` | 609 MB |
+| `v3_test.zip` | `INDOOR_{OS,OO,OC}`, `OUTDOOR_{OS,OO,OC}` | 175 MB |
+| `other_test.zip` | `Qspatialplus_OO`, `Qspatial_scannet_{OO,OS}`, `blink_depth`, `cvbench_{depth,distance,relation}`, `mmsi` | 434 MB |
 
 Every archive is self-contained: each annotation's `image_filename` resolves inside the extracted
 tree, so no extra download is needed for these splits.
@@ -458,10 +468,10 @@ tree, so no extra download is needed for these splits.
 The SpatialRGPT-Bench splits (`srgpt_distance_data`, `srgpt_height_data`, `srgpt_width_data`,
 `srgpt_horizontal_distance_data`, `srgpt_vertical_distance_data`) are **annotations only** in this
 repository. Their images come from the SpatialRGPT-Bench release and must be placed at
-`data/v3_test/<split>/images/`.
+`data/other_test/<split>/images/`.
 
 Q-Spatial+ (`data/qspatialplus_test/`) is used by the online Q-Spatial runs and is not part of the
-two archives above.
+three archives above.
 
 The six shipped memories were induced with `gpt-5.4-nano` on `data/v3_train/` by
 `pipeline/run_pipeline_no_scaling_our_train.sh`, one bank per split. Inference on a split needs the

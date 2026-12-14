@@ -50,7 +50,8 @@ DATASETS=(
 
 RUN_PREFIX="gpt-5.4-nano_pipeline_no_scaling_online"
 EVAL_PRIMARY="a1"
-DATA_BASE="../data/v3_test"
+DATA_BASE="../data/v3_test"           # INDOOR_*/OUTDOOR_* splits
+DATA_BASE_OTHER="../data/other_test"  # every other benchmark split
 
 RETRY_SLEEP=15   # seconds to wait between crash and retry
 MAX_NO_PROGRESS=100  # abort a dataset after this many consecutive crashes with no new items
@@ -115,7 +116,12 @@ PYEOF
 for DATASET_NAME in "${DATASETS[@]}"; do
   echo "========== ${DATASET_NAME} =========="
   RESULT_DIR="./result_infer_online/${RUN_PREFIX}_${DATASET_NAME}_results"
-  DATA_ROOT="${DATA_BASE}/${DATASET_NAME}"
+  # Splits live under two roots now; pick the base from the split name so a
+  # commented-out INDOOR_*/OUTDOOR_* entry still resolves correctly.
+  case "${DATASET_NAME}" in
+    INDOOR_*|OUTDOOR_*) DATA_ROOT="${DATA_BASE}/${DATASET_NAME}" ;;
+    *)                  DATA_ROOT="${DATA_BASE_OTHER}/${DATASET_NAME}" ;;
+  esac
 
   TOTAL=$(total_questions "${DATA_ROOT}")
   PREV_OFFSET=-1
