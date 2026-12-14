@@ -9,6 +9,13 @@ The pipeline runs a tool-using LLM agent, records evaluation signals, induces a 
 `Scene → QuestionType → Object → entries` memory bank, and injects the best confirmed
 trajectories at inference time.
 
+[![🤗 Datasets](https://img.shields.io/badge/%F0%9F%A4%97%20Datasets-MetricBench-yellow)](https://huggingface.co/datasets/compasszzn/MetricBench)
+
+> **📦 Datasets — [compasszzn/MetricBench](https://huggingface.co/datasets/compasszzn/MetricBench)**
+> Annotation + image archives live there: `v3_train.zip`, `v3_test.zip` (the v3 splits) and
+> `other_test.zip` (the remaining benchmarks). See [Datasets](#datasets) for download commands and
+> the expected layout.
+
 ## Repository layout
 
 ```
